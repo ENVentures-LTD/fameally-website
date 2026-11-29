@@ -35,6 +35,7 @@ jobs:
           node scripts/test-article-share.mjs
           node --test scripts/test-indexnow.mjs
           node --test scripts/test-site-files.mjs
+          node --test scripts/test-cookbook-links.mjs
       - name: Build and validate public files
         run: |
           node scripts/build-site.mjs
@@ -49,6 +50,8 @@ jobs:
       # upload-pages-artifact excludes hidden paths, including required .well-known files.
       - name: Package public site including app association files
         run: |
+          # Firebase Hosting serves /cookbook/ with a Function. Only Pages needs this static entry.
+          install -D -m 644 .github/pages-cookbook.html _site/cookbook/index.html
           tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.well-known/assetlinks.json'
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.well-known/apple-app-site-association'
