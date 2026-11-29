@@ -3,4 +3,6 @@ help-upcoming/
 .codebase-memory/
 output/review/
 _site/
+.firebase/
+firebase-debug.log*
 node_modules/

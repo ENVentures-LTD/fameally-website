@@ -25,7 +25,7 @@
     document.addEventListener("click", (event) => {
         if (!nav.contains(event.target)) closeMenu();
     });
-    window.matchMedia("(min-width: 761px)").addEventListener("change", () => closeMenu());
+    window.matchMedia("(min-width: 901px)").addEventListener("change", () => closeMenu());
     // Enhance only after handlers are ready: links remain visible without JS.
     nav.setAttribute("data-enhanced", "");
     toggle.hidden = false;

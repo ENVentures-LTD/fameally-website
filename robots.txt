@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://fameally.com/sitemap.xml
+Sitemap: https://fameally.com/cookbook/sitemap.xml

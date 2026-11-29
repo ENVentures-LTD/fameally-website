@@ -113,9 +113,17 @@ The company site changes should be reviewed and released first, followed by Fame
 
 Run `node --test scripts/test-indexnow.mjs` as well as the checks above. IndexNow supports the new collection and detail routes; tests mock network access and never submit URLs.
 
-**Review the local preview before pushing to `main`: a push to `main` publishes the website automatically.** Building, testing and opening the preview do not publish anything. The **Publish reviewed website** GitHub Actions workflow validates and publishes only `_site` from `main`. Pushes to other branches do not deploy. Manual dispatch remains available for a deliberate redeployment or retry from `main`.
+### Publish to Firebase Hosting
 
-Commit and push the reviewed revision to `main`, then monitor **Publish reviewed website** in the repository's Actions page. No separate dispatch is required. GitHub Pages must use **GitHub Actions** as its build source. The workflow retains the existing `fameally.com` domain and HTTPS. Verify `/`, `/articles/index.html`, `/updates/`, `/resources/`, `/open/`, the PDF, both `.well-known` association files, and the sitemap on the live host. Keep the previous release commit available for rollback. Association files must retain the host's appropriate JSON content type.
+From a clean checkout of the reviewed website revision, run the source checks above. Then publish with your existing Firebase sign-in. The CLI builds and validates the public files before uploading them.
+
+```sh
+npx --yes firebase-tools@15.37.0 deploy --project fameally-e97d4 --only hosting:fameally-e97d4-website
+```
+
+The Hosting configuration sends requests under `/cookbook/` to the public recipe service in `us-central1`. After release, check the catalogue, a recipe’s import link, and the two `.well-known` app association files on the [dedicated site](https://fameally-e97d4-website.web.app/) and the public domain.
+
+The **Publish reviewed website** GitHub Actions workflow publishes a separate Pages artifact on pushes to `main`. Its packaging step adds the Pages-specific Cookbook bridge. Firebase uses the standard `_site` build.
 
 ## Search Console follow-up
 

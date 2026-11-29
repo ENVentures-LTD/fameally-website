@@ -1,2 +1,31 @@
 # Keep generated PDF bytes intact across Windows and deployment checkouts.
 *.pdf binary
+
+# Match the released Hosting bytes on Windows, macOS and Linux.
+*.html text eol=crlf
+.github/pages-cookbook.html text eol=lf
+articles/anylist-alternatives-for-family-meal-planning-and-shopping-lists.html text eol=lf
+articles/best-meal-planning-apps-for-uk-families.html text eol=lf
+articles/christmas-food-shopping-checklist-for-uk-families.html text eol=lf
+articles/cozi-vs-fameally-family-organiser-or-meal-planning-app.html text eol=lf
+articles/family-meal-planning-for-busy-households-a-simple-repeatable-system.html text eol=lf
+articles/how-to-share-a-shopping-list-between-iphone-and-android.html text eol=lf
+articles/meal-planning-for-picky-eaters-a-flexible-family-approach.html text eol=lf
+articles/paprika-vs-fameally-recipe-manager-or-weekly-household-planner.html text eol=lf
+help/invite-your-household.html text eol=lf
+privacy-policy.html text eol=lf
+support.html text eol=lf
+.nojekyll text eol=lf
+.well-known/apple-app-site-association text eol=lf
+.well-known/assetlinks.json text eol=crlf
+305954218a0338733c38f301bb6825ed.txt text eol=lf
+assets/article-share-LICENSE.txt text eol=crlf
+assets/*.js text eol=lf
+assets/**/*.css text eol=lf
+*.svg text eol=lf
+robots.txt text eol=crlf
+site.js text eol=crlf
+sitemap.xml text eol=crlf
+# These two released source files contain both line endings.
+styles.css -text whitespace=cr-at-eol
+assets/cookbook-open.js -text !eol whitespace=cr-at-eol

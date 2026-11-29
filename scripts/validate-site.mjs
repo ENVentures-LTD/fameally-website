@@ -144,6 +144,8 @@ for (const page of pages) {
         if (!value || /^(https?:|mailto:|tel:|fameally:|data:)/i.test(value)) continue;
         const [pathAndQuery, fragment] = value.split("#");
         const pathname = pathAndQuery.split("?")[0];
+        // Hosting serves the Cookbook through the public recipe service.
+        if (pathname === "/cookbook/" && !fragment) continue;
         let target = pathname
             ? pathname.startsWith("/")
                 ? resolve(root, "." + decodeURIComponent(pathname))
