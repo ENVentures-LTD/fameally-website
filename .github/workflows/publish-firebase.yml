@@ -1,6 +1,5 @@
 name: Publish reviewed website
 
-# Review before pushing main: every push to main publishes the validated site.
 on:
   push:
     branches: [main]
@@ -10,32 +9,29 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: fameally-firebase-hosting
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       indexnow_plan: ${{ steps.indexnow.outputs.plan }}
-    permissions:
-      contents: read
-      pages: read
     steps:
       - name: Check out reviewed revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
-      - name: Validate source and sharing behaviour
+      - name: Validate source and release behaviour
         run: |
           node scripts/validate-site.mjs
-          node scripts/test-article-share.mjs
-          node --test scripts/test-indexnow.mjs
-          node --test scripts/test-site-files.mjs
-          node --test scripts/test-cookbook-links.mjs
+          node --test scripts/test-article-share.mjs scripts/test-indexnow.mjs scripts/test-site-files.mjs scripts/test-cookbook-links.mjs scripts/test-help-library.mjs
       - name: Build and validate public files
         run: |
           node scripts/build-site.mjs
@@ -45,47 +41,48 @@ jobs:
         run: |
           node scripts/indexnow.mjs prepare "$RUNNER_TEMP/indexnow-plan.json"
           node --input-type=module -e 'import fs from "node:fs"; const plan = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/indexnow-plan.json", "utf8")); fs.appendFileSync(process.env.GITHUB_OUTPUT, "plan=" + JSON.stringify(plan) + "\n");'
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      # upload-pages-artifact excludes hidden paths, including required .well-known files.
-      - name: Package public site including app association files
-        run: |
-          # Firebase Hosting serves /cookbook/ with a Function. Only Pages needs this static entry.
-          install -D -m 644 .github/pages-cookbook.html _site/cookbook/index.html
-          tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
-          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.well-known/assetlinks.json'
-          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.well-known/apple-app-site-association'
-      - name: Upload public site only
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: github-pages
-          path: ${{ runner.temp }}/artifact.tar
-          retention-days: 1
-          if-no-files-found: error
 
   deploy:
+    name: Publish to Firebase Hosting
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
-      pages: write
+      contents: read
       id-token: write
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: firebase-hosting
+      url: https://fameally.com/
     steps:
-      - name: Publish reviewed site
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Check out reviewed revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Prepare Firebase CLI
+        run: npm exec --yes --package=firebase-tools@15.37.0 -- firebase --version
+      - name: Authenticate to Firebase Hosting
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: fameally-e97d4
+          workload_identity_provider: ${{ vars.FAMEALLY_FIREBASE_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.FAMEALLY_FIREBASE_HOSTING_SERVICE_ACCOUNT }}
+      - name: Deploy the verified website
+        run: npm exec --yes --package=firebase-tools@15.37.0 -- firebase deploy --project fameally-e97d4 --only hosting:fameally-e97d4-website --non-interactive
 
   indexnow:
     name: Notify IndexNow after publishing
     needs: [build, deploy]
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 5
     steps:
       - name: Check out published revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:

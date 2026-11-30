@@ -123,13 +123,13 @@ npx --yes firebase-tools@15.37.0 deploy --project fameally-e97d4 --only hosting:
 
 The Hosting configuration sends requests under `/cookbook/` to the public recipe service in `us-central1`. After release, check the catalogue, a recipe’s import link, and the two `.well-known` app association files on the [dedicated site](https://fameally-e97d4-website.web.app/) and the public domain.
 
-The **Publish reviewed website** GitHub Actions workflow publishes a separate Pages artifact on pushes to `main`. Its packaging step adds the Pages-specific Cookbook bridge. Firebase uses the standard `_site` build.
+The **Publish reviewed website** GitHub Actions workflow validates and deploys the standard `_site` build to Firebase Hosting on pushes to `main`. It also supports manual dispatch on `main`. The `firebase-hosting` environment uses `FAMEALLY_FIREBASE_IDENTITY_PROVIDER` and `FAMEALLY_FIREBASE_HOSTING_SERVICE_ACCOUNT` for Workload Identity Federation. The provider trusts this repository’s Firebase release workflow on `main`.
 
 ## Search Console follow-up
 
 ### IndexNow
 
-The publish workflow compares the built pages with the live sitemap and HTML before deployment. After GitHub Pages succeeds, it verifies the public IndexNow key and submits only added, changed or removed page URLs to `https://api.indexnow.org/indexnow`. Participating engines share these notifications. No account or GitHub secret is required; the verification file is intentionally public. Drafts and `/open/` are excluded.
+The publish workflow compares the built pages with the live sitemap and HTML before deployment. After Firebase Hosting succeeds, it verifies the public IndexNow key and submits only added, changed or removed page URLs to `https://api.indexnow.org/indexnow`. Participating engines share these notifications. IndexNow uses the public verification file. Drafts and `/open/` are excluded.
 
 Build first, then preview the changes without submitting anything:
 
