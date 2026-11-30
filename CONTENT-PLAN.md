@@ -95,14 +95,14 @@ IDs 1–20 retain the original recommendation numbers; L1–L5 identify the five
 
 | T3 | Wed 2026-11-25 | [Import a recipe from a website into Fameally](#tutorial-t3) | Published | 2026-11-25 |
 | 11 | Fri 2026-11-27 (originally Wed 2026-11-18) | [Meal Planning for Couples: Share the Cooking and Shopping](#article-11) | Published | 2026-11-25 |
+| 12 | Mon 2026-11-30 (originally Mon 2026-11-23) | [How to Save and Organise Your Favourite Family Recipes](#article-12) | Published | 2026-11-30 |
 
 ### Active calendar
 
-The active calendar contains **11 articles and 15 tutorials**, all **Planned**. **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
+The active calendar contains **10 articles and 15 tutorials**, all **Planned**. Article 12 was approved and published on **30 November 2026**; its original 23 November and revised 30 November targets remain in the published record. See the [publication evidence](output/review/recipes-20261130/publication/RELEASE.md). **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
 
 | ID | Original target date | Revised target date | Article or tutorial and planning brief | Status | Actual publication date |
 | --- | --- | --- | --- | --- | --- |
-| 12 | Mon 2026-11-23 | Mon 2026-11-30 | [How to Save and Organise Your Favourite Family Recipes](#article-12) | Planned | |
 | T4 | — (new) | Wed 2026-12-02 | [Save and reuse a weekly meal plan in Fameally](#tutorial-t4) | Planned | |
 | 13 | Wed 2026-11-25 | Fri 2026-12-04 | [How Much Does Meal Planning Actually Save?](#article-13) | Planned | |
 | 14 | Fri 2026-11-27 | Mon 2026-12-07 | [How to Plan Family Meals When Everyone Has Different Preferences](#article-14) | Planned | |
@@ -406,7 +406,7 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 
 ### 12. How to Save and Organise Your Favourite Family Recipes
 
-- **Proposed URL:** `https://fameally.com/articles/how-to-save-and-organise-your-favourite-family-recipes.html`
+- **Published URL:** [Family recipe organisation guide](https://fameally.com/articles/how-to-save-and-organise-your-favourite-family-recipes.html).
 - **Reader need:** Find trusted meals quickly and stop losing useful recipes across websites, screenshots and notes.
 - **Distinct angle:** Build a usable recipe collection and retrieval routine. Monthly rotation belongs in 6; app-category selection belongs in L5.
 - **Section outline:** Start with meals already repeated; save sufficient ingredients and method details; review imported recipes; choose useful categories or tags; retrieve meals for planning and maintain the collection.
@@ -415,6 +415,7 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 - **Existing links:** [Choose reusable meal features](articles/what-to-look-for-in-a-family-meal-planning-app.html); [Build a repeatable meal library and routine](articles/family-meal-planning-for-busy-households-a-simple-repeatable-system.html).
 - **Published companion:** [6: reuse weekly patterns](articles/how-to-make-a-monthly-family-meal-plan-without-starting-from-scratch.html).
 - **Planned companions:** [L1: Paprika comparison](#article-l1); [L5: choose between tool categories](#article-l5).
+- **Publication record:** Published **30 November 2026** after approval and the requested sentence removal. [Release commit e9dc69b](https://github.com/ENVentures-LTD/fameally-website/commit/e9dc69bf99c73de678d412da8fc38cc8ab4420b0). The approved build was deployed to Firebase Hosting; 23 live checks passed across fameally.com and the dedicated Hosting site, including article metadata, discovery links, sitemap, app associations and Cookbook import links. All 36 release regression checks, ten browser scenarios, four accessibility audits and two sharing checks passed. IndexNow accepted the three changed page URLs (HTTP 200). See the [publication record](output/review/recipes-20261130/publication/RELEASE.md). No new app test is claimed.
 
 <a id="article-13"></a>
 
