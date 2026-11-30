@@ -3,7 +3,6 @@
 
 # Match the released Hosting bytes on Windows, macOS and Linux.
 *.html text eol=crlf
-.github/pages-cookbook.html text eol=lf
 articles/anylist-alternatives-for-family-meal-planning-and-shopping-lists.html text eol=lf
 articles/best-meal-planning-apps-for-uk-families.html text eol=lf
 articles/christmas-food-shopping-checklist-for-uk-families.html text eol=lf
@@ -15,7 +14,6 @@ articles/paprika-vs-fameally-recipe-manager-or-weekly-household-planner.html tex
 help/invite-your-household.html text eol=lf
 privacy-policy.html text eol=lf
 support.html text eol=lf
-.nojekyll text eol=lf
 .well-known/apple-app-site-association text eol=lf
 .well-known/assetlinks.json text eol=crlf
 305954218a0338733c38f301bb6825ed.txt text eol=lf

@@ -41,8 +41,6 @@ export const publicFiles = [
     "robots.txt",
     "sitemap.xml",
     "305954218a0338733c38f301bb6825ed.txt",
-    "CNAME",
-    ".nojekyll",
     ".well-known/assetlinks.json",
     ".well-known/apple-app-site-association",
     "output/pdf/fameally-weekly-dinner-planner.pdf",
