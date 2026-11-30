@@ -42,11 +42,47 @@ Before commissioning a new page, identify its reader need, inspect the existing 
 
 The 25 existing article topics and 18 app tutorials are agreed as separate, focused guides. Their briefs define the boundaries that distinguish them from one another and from existing articles. General articles explain household routines and choices; tutorials explain verified Fameally operations. Apply the review-first principle above to future additions to the roadmap.
 
+### What each published guide covers
+
+Use the existing guide when a brief would answer the same question. Link to App Help for in-app steps, Resources for the A4 planner and the homepage pricing section for current Fameally offer terms.
+
+| Area | Guide | Reader task |
+| --- | --- | --- |
+| Choosing a tool | [UK meal planning app comparison](articles/best-meal-planning-apps-for-uk-families.html) | Pick a shortlist of current meal planning apps for UK families |
+| Choosing a tool | [Shared shopping list apps](articles/best-shopping-list-apps-for-families-and-households.html) | Compare shared shopping lists and how they work for two shoppers |
+| Choosing a tool | [Family app buying checklist](articles/what-to-look-for-in-a-family-meal-planning-app.html) | Use the same buying checklist to test shortlisted apps |
+| Choosing a tool | [AnyList alternatives](articles/anylist-alternatives-for-family-meal-planning-and-shopping-lists.html) | Test what you can keep before switching from AnyList |
+| Choosing a tool | [Mealime vs Fameally](articles/mealime-vs-fameally.html) | Decide what to do after Mealime’s move to Meals Hub |
+| Choosing a tool | [Paprika vs Fameally](articles/paprika-vs-fameally-recipe-manager-or-weekly-household-planner.html) | Compare recipe collection and cooking tools with weekly planning |
+| Choosing a tool | [Cozi vs Fameally](articles/cozi-vs-fameally-family-organiser-or-meal-planning-app.html) | Compare family calendar coordination and the shopping handover |
+| Choosing a tool | [Meal planning app vs notes](articles/meal-planning-app-vs-notes-app.html) | Decide when copying the same meals and lists makes a notes app unwieldy |
+| Choosing a tool | [Printable planner vs app](articles/printable-weekly-meal-planner-vs-meal-planning-app.html) | Choose paper or an app based on who needs to see changes |
+| Planning dinners | [Family planning routine](articles/family-meal-planning-for-busy-households-a-simple-repeatable-system.html) | Agree a regular check-in and assign its jobs |
+| Planning dinners | [Adaptable weekly plan](articles/how-to-make-a-weekly-meal-plan-that-survives-a-normal-uk-week.html) | Adapt one real week when a dinner has to move |
+| Planning dinners | [7-day family meal plan](articles/a-7-day-family-meal-plan-template-for-a-practical-uk-week.html) | Fill in a seven-day dinner grid or work from the sample menu |
+| Planning dinners | [Monthly family meal plan](articles/how-to-make-a-monthly-family-meal-plan-without-starting-from-scratch.html) | Build a four-week rotation and reuse one week at a time |
+| Planning dinners | [Cheap family meals](articles/cheap-family-meals-for-the-week-plan-before-you-shop.html) | Keep the cost of a week’s dinners within a budget |
+| Planning dinners | [Planning for picky eaters](articles/meal-planning-for-picky-eaters-a-flexible-family-approach.html) | Use a familiar dinner with flexible components |
+| Planning dinners | [AI meal planning](articles/should-you-use-ai-to-plan-your-family-meals.html) | Check a generated meal idea before cooking or saving it |
+| Shopping and sharing | [Meal plan to shopping list](articles/how-to-turn-a-meal-plan-into-a-food-shopping-list.html) | Combine ingredients and work out what quantities to buy |
+| Shopping and sharing | [Shopping list by aisle](articles/how-to-organise-your-shopping-list-by-supermarket-aisle.html) | Put a finished list in the order you walk through the shop |
+| Shopping and sharing | [Master grocery list](articles/how-to-create-a-master-grocery-list-for-your-household.html) | Maintain a reusable reference for regular groceries and supplies |
+| Shopping and sharing | [Avoiding duplicate groceries](articles/how-to-stop-buying-duplicate-groceries.html) | Avoid a repeat purchase when supplies or another order already cover it |
+| Shopping and sharing | [Regular household items](articles/the-easiest-way-to-stop-forgetting-regular-household-shopping-items.html) | Catch recurring items before they run out |
+| Shopping and sharing | [Christmas shopping checklist](articles/christmas-food-shopping-checklist-for-uk-families.html) | Plan the seasonal shop around guests, storage and timing |
+| Shopping and sharing | [Shared family planning](articles/shared-meal-planning-app-for-families.html) | Share household decisions and give the shopper one ready list |
+| Shopping and sharing | [Meal planning for couples](articles/meal-planning-for-couples-share-the-cooking-and-shopping.html) | Give both partners a complete cooking and shopping handover |
+| Shopping and sharing | [iPhone and Android list sharing](articles/how-to-share-a-shopping-list-between-iphone-and-android.html) | Check that edits appear on both iPhone and Android |
+| Food and recipes | [Meals from existing food](articles/how-to-plan-family-meals-around-what-you-already-have.html) | Plan three dinners from foods already at home |
+| Food and recipes | [Planning around expiry dates](articles/how-to-plan-meals-around-expiry-dates.html) | Use date labels and storage instructions to choose what to cook first |
+| Food and recipes | [Reducing household food waste](articles/how-to-reduce-food-waste-at-home-a-practical-uk-family-guide.html) | Review what gets thrown away and give leftovers a next meal |
+| Food and recipes | [Organising family recipes](articles/how-to-save-and-organise-your-favourite-family-recipes.html) | Keep a recipe collection the household can find and use |
+
 ## Linking and resources
 
 Link Updates to relevant guides and product functionality, including maintained tutorials once published. Link articles to features and tutorials only where they help the reader act; avoid repetitive promotional blocks. Tutorials should link to the relevant general guide for context, related app tasks for the next step, and support where the problem needs assistance. Use descriptive natural anchors. Resources should work independently, then explain briefly how Fameally simplifies that manual workflow.
 
-The planner remains at `output/pdf/fameally-weekly-dinner-planner.pdf`; the comparison article retains its existing URL and download. Resources is a directory with original instructions, not a replacement article. No redirects or migrations are required.
+Resources is the main destination for downloading the A4 planner at `output/pdf/fameally-weekly-dinner-planner.pdf`. The comparison keeps its existing URL and helps readers choose between paper and an app.
 
 ## Using the roadmap
 
