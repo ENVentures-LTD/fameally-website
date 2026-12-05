@@ -132,15 +132,15 @@ IDs 1–20 retain the original recommendation numbers; L1–L5 identify the five
 | T3 | Wed 2026-11-25 | [Import a recipe from a website into Fameally](#tutorial-t3) | Published | 2026-11-25 |
 | 11 | Fri 2026-11-27 (originally Wed 2026-11-18) | [Meal Planning for Couples: Share the Cooking and Shopping](#article-11) | Published | 2026-11-25 |
 | 12 | Mon 2026-11-30 (originally Mon 2026-11-23) | [How to Save and Organise Your Favourite Family Recipes](#article-12) | Published | 2026-11-30 |
+| T4 | Wed 2026-12-02 | [Save and reuse a weekly meal plan in Fameally](#tutorial-t4) | Published | 2026-12-05 |
+| 13 | Fri 2026-12-04 (originally Wed 2026-11-25) | [How Much Does Meal Planning Actually Save?](#article-13) | Published | 2026-12-05 |
 
 ### Active calendar
 
-The active calendar contains **10 articles and 15 tutorials**, all **Planned**. Article 12 was approved and published on **30 November 2026**; its original 23 November and revised 30 November targets remain in the published record. See the [publication evidence](output/review/recipes-20261130/publication/RELEASE.md). **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
+The active calendar contains **9 articles and 14 tutorials**, all **Planned**. T4 and article 13 were published on **5 December 2026**. Their editorial targets remain 2 and 4 December. The [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47573035723) deployed the approved pages. Article 12 was approved and published on **30 November 2026**; its original 23 November and revised 30 November targets remain in the published record. See the [publication evidence](output/review/recipes-20261130/publication/RELEASE.md). **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
 
 | ID | Original target date | Revised target date | Article or tutorial and planning brief | Status | Actual publication date |
 | --- | --- | --- | --- | --- | --- |
-| T4 | — (new) | Wed 2026-12-02 | [Save and reuse a weekly meal plan in Fameally](#tutorial-t4) | Planned | |
-| 13 | Wed 2026-11-25 | Fri 2026-12-04 | [How Much Does Meal Planning Actually Save?](#article-13) | Planned | |
 | 14 | Fri 2026-11-27 | Mon 2026-12-07 | [How to Plan Family Meals When Everyone Has Different Preferences](#article-14) | Planned | |
 | T5 | — (new) | Wed 2026-12-09 | [Set up weekly regulars and household essentials in Fameally](#tutorial-t5) | Planned | |
 | 15 | Mon 2026-11-30 | Fri 2026-12-11 | [When Does Tracking Recipe Serving Sizes Matter?](#article-15) | Planned | |
@@ -457,7 +457,7 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 
 ### 13. How Much Does Meal Planning Actually Save?
 
-- **Proposed URL:** `https://fameally.com/articles/how-much-does-meal-planning-actually-save.html`
+- **Published URL:** [How Much Does Meal Planning Actually Save?](https://fameally.com/articles/how-much-does-meal-planning-actually-save.html).
 - **Reader need:** Assess plausible savings and measure whether planning changes their own household spending.
 - **Distinct angle:** Explain the calculation and its limits. Article 19 provides specific example baskets; this guide distinguishes potential savings from evidence of actual savings.
 - **Section outline:** Identify possible sources of savings; separate waste, unnecessary purchases and other spending; establish a comparable baseline; work through a transparent illustrative calculation; account for costs and week-to-week variation.
@@ -466,6 +466,7 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 - **Existing links:** [Plan cheaper family meals](articles/cheap-family-meals-for-the-week-plan-before-you-shop.html); [Consider value when choosing an app](articles/what-to-look-for-in-a-family-meal-planning-app.html).
 - **Published companions:** [1: reduce food waste](articles/how-to-reduce-food-waste-at-home-a-practical-uk-family-guide.html); [7: avoid duplicate purchases](articles/how-to-stop-buying-duplicate-groceries.html).
 - **Planned companion:** [19: budget meal-plan examples](#article-19).
+- **Publication record:** Published **5 December 2026** in [dfb3898](https://github.com/ENVentures-LTD/fameally-website/commit/dfb38980b8662f28c543dec5c5f823819c83400c). The [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47573035723) and live-page verification passed. The worked spending comparison is illustrative and the source for the UK waste estimate is linked in the guide.
 
 <a id="article-14"></a>
 
@@ -641,7 +642,7 @@ The following briefs cover published and planned app tutorials. All titles expli
 
 ### T4. Save and reuse a weekly meal plan in Fameally
 
-- **Proposed URL:** `https://fameally.com/help/save-and-reuse-meal-plans.html`
+- **Published URL:** [Save and reuse a weekly meal plan in Fameally](https://fameally.com/help/save-and-reuse-meal-plans.html).
 - **Reader need:** Start another week from a plan that already worked.
 - **Outcome:** A saved weekly plan is reused and adapted for the intended week.
 - **Prerequisites:** Verify released version, platform, subscription and workspace permissions. Prepare a demonstration week and a destination with known existing content.
@@ -649,6 +650,7 @@ The following briefs cover published and planned app tutorials. All titles expli
 - **Screenshots required:** Saving, selecting the saved plan and the destination week after reuse.
 - **Research and feature checks:** Record version, platform and date. Verify save/apply controls, destination and existing-content behaviour, access tier and ingredient effects. Do not imply automatic rotation, a monthly planning screen or overwrite behaviour that has not been tested.
 - **Related content:** [Build a month from weekly patterns](articles/how-to-make-a-monthly-family-meal-plan-without-starting-from-scratch.html); [T9: change an existing week](#tutorial-t9); [T13: share content](#tutorial-t13).
+- **Publication record:** Published **5 December 2026** in [dfb3898](https://github.com/ENVentures-LTD/fameally-website/commit/dfb38980b8662f28c543dec5c5f823819c83400c). The [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47573035723) and live-page verification passed. Published in the text-only form approved for release. The app source and automated checks supported the documented flow.
 
 <a id="tutorial-t5"></a>
 
