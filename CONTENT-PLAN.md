@@ -135,16 +135,16 @@ IDs 1–20 retain the original recommendation numbers; L1–L5 identify the five
 | T4 | Wed 2026-12-02 | [Save and reuse a weekly meal plan in Fameally](#tutorial-t4) | Published | 2026-12-05 |
 | 13 | Fri 2026-12-04 (originally Wed 2026-11-25) | [How Much Does Meal Planning Actually Save?](#article-13) | Published | 2026-12-05 |
 | 14 | Mon 2026-12-07 (originally Fri 2026-11-27) | [How to Plan Family Meals When Everyone Has Different Preferences](#article-14) | Published | 2026-12-07 |
+| T5 | Wed 2026-12-09 | [Set up weekly regulars and household essentials in Fameally](#tutorial-t5) | Published | 2026-12-15 |
+| 15 | Fri 2026-12-11 (originally Mon 2026-11-30) | [When Does Tracking Recipe Serving Sizes Matter?](#article-15) | Published | 2026-12-15 |
+| 17 | Mon 2026-12-14 | [How to Avoid Wasting Christmas Leftovers](#article-17) | Published | 2026-12-15 |
 
 ### Active calendar
 
-The active calendar contains **8 articles and 14 tutorials**, all **Planned**. Article 14 was published on **7 December 2026** through the [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47939508563). T4 and article 13 were published on **5 December 2026**. Their editorial targets remain 2 and 4 December. The [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47573035723) deployed the approved pages. Article 12 was approved and published on **30 November 2026**; its original 23 November and revised 30 November targets remain in the published record. See the [publication evidence](output/review/recipes-20261130/publication/RELEASE.md). **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
+The active calendar contains **6 articles and 13 tutorials**, all **Planned**. T5 and articles 15 and 17 were published on **15 December 2026**. The next target remains 16 December. Article 14 was published on **7 December 2026** through the [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47939508563). T4 and article 13 were published on **5 December 2026**. Their editorial targets remain 2 and 4 December. The [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/47573035723) deployed the approved pages. Article 12 was approved and published on **30 November 2026**; its original 23 November and revised 30 November targets remain in the published record. See the [publication evidence](output/review/recipes-20261130/publication/RELEASE.md). **T3 and article 11 were approved and published on 25 November 2026**, following local review on 24 November. T3 retains its 25 November target; article 11 retains its original 18 November and revised 27 November targets and records its actual 25 November publication. Their [publication record](output/review/t3-couples-20261124/publication/RELEASE.md) contains the approved files, current release-app verification, screenshots, release checks and live verification. No remaining target or reminder was changed. L2 was approved and published on **23 November 2026**; its original 16 November and revised 23 November targets remain in the published records above. Its [publication record](output/review/cozi-20261123/RELEASE.md) contains the reviewed files, checks, deployment and live verification. Article 16 and T2 were approved and published on **21 November 2026**; their original targets of 20 and 18 November remain in the published records above. The Christmas leftovers guide retains **14 December**. No remaining target has been rescheduled. The [21 November publication record](output/review/overdue-20261121/publication/RELEASE.md) contains the reviewed files, emulator provenance, release checks and live verification. L1 and article 8 remain published on **17 November 2026**, as recorded in their [earlier release evidence](output/review/overdue-20261117/REVIEW.md).
 
 | ID | Original target date | Revised target date | Article or tutorial and planning brief | Status | Actual publication date |
 | --- | --- | --- | --- | --- | --- |
-| T5 | — (new) | Wed 2026-12-09 | [Set up weekly regulars and household essentials in Fameally](#tutorial-t5) | Planned | |
-| 15 | Mon 2026-11-30 | Fri 2026-12-11 | [When Does Tracking Recipe Serving Sizes Matter?](#article-15) | Planned | |
-| 17 | Mon 2026-12-14 | Mon 2026-12-14 | [How to Avoid Wasting Christmas Leftovers](#article-17) | Planned | |
 | T6 | — (new) | Wed 2026-12-16 | [Sort your Fameally shopping list by supermarket aisle](#tutorial-t6) | Planned | |
 | 18 | Wed 2026-12-02 | Fri 2026-12-18 | [The Ultimate Printable Family Shopping Checklist](#article-18) | Planned | |
 | 19 | Fri 2026-12-04 | Mon 2026-12-21 | [7-Day Family Meal Plans for Different Budgets](#article-19) | Planned | |
@@ -486,7 +486,9 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 
 ### 15. When Does Tracking Recipe Serving Sizes Matter?
 
-- **Proposed URL:** `https://fameally.com/articles/when-does-tracking-recipe-serving-sizes-matter.html`
+- **Published URL:** [Live guide](https://fameally.com/articles/when-does-tracking-recipe-serving-sizes-matter.html)
+- **[Local draft](articles-upcoming/when-does-tracking-recipe-serving-sizes-matter.html) · 14 December 2026.** Checked the manual three-serving calculation and pack quantities.
+- **Publication record:** Approved and published on **15 December 2026** in [48e56b7](https://github.com/ENVentures-LTD/fameally-website/commit/48e56b772636143ad5d2b327c3cf752e1f9027cf). [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/49432042165) and live page checks passed.
 - **Reader need:** Decide how much quantity detail is useful for shopping, different household sizes and planned leftovers.
 - **Distinct angle:** Connect recipe yield, attendance and ingredient quantities. Keep the guidance about planning quantities rather than prescribing a universal portion or implying automatic recipe scaling.
 - **Section outline:** Identify when approximate quantities are enough; compare recipe yield with people eating; plan intentional extra portions; adjust ingredient quantities and pack purchases; review actual leftovers.
@@ -568,7 +570,9 @@ These requirements apply to **every T1–T18 brief**, including its prerequisite
 
 ### 17. How to Avoid Wasting Christmas Leftovers
 
-- **Proposed URL:** `https://fameally.com/articles/how-to-avoid-wasting-christmas-leftovers.html`
+- **Published URL:** [Live guide](https://fameally.com/articles/how-to-avoid-wasting-christmas-leftovers.html)
+- **[Local draft](articles-upcoming/how-to-avoid-wasting-christmas-leftovers.html) · 14 December 2026.** Checked the linked FSA Christmas and cooked leftovers guidance, including the 48-hour example.
+- **Publication record:** Approved and published on **15 December 2026** in [48e56b7](https://github.com/ENVentures-LTD/fameally-website/commit/48e56b772636143ad5d2b327c3cf752e1f9027cf). [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/49432042165) and live page checks passed.
 - **Reader need:** Prepare for storing, using and freezing festive leftovers safely rather than making vague plans after the meal.
 - **Distinct angle:** A seasonal leftovers workflow with meal ideas, following the earlier Christmas shopping guide. The pre-Christmas target allows readers to plan storage and follow-on meals in advance.
 - **Section outline:** Plan containers and likely leftovers before the meal; follow current cooling and storage guidance; label and prioritise food; choose suitable follow-on meals; freeze appropriate portions and update the shopping plan.
@@ -657,7 +661,9 @@ The following briefs cover published and planned app tutorials. All titles expli
 
 ### T5. Set up weekly regulars and household essentials in Fameally
 
-- **Proposed URL:** `https://fameally.com/help/weekly-regulars.html`
+- **Published URL:** [Live guide](https://fameally.com/help/weekly-regulars.html)
+- **[Local draft](help-upcoming/weekly-regulars.html) · 14 December 2026.** The [UK App Store listing](https://apps.apple.com/gb/app/fameally-meal-planner/id6761440482) shows 1.9.90. Checked controls and access against production source dfee442. All 19 weekly tests passed. Published text only by explicit approval. The available iOS simulator had 1.9.91. No released-device walkthrough, household permission test on device or new screenshots were completed.
+- **Publication record:** Approved and published on **15 December 2026** in [48e56b7](https://github.com/ENVentures-LTD/fameally-website/commit/48e56b772636143ad5d2b327c3cf752e1f9027cf). [Firebase Hosting workflow](https://github.com/ENVentures-LTD/fameally-website/actions/runs/49432042165) and live page checks passed.
 - **Reader need:** Add recurring household purchases without rebuilding the same list every week.
 - **Outcome:** Selected food and household essentials are configured as regulars and added to the appropriate list.
 - **Prerequisites:** Verify released version, platform, access tier and household permissions; prepare demonstration food, cleaning and toiletry items.
