@@ -1,6 +1,6 @@
 // Public settings only. Enable each store after reviewing its data flow.
 // Apple supplies the numeric provider token in App Store Connect.
-export const settings = { ga4: "G-MN33QPW5ZC", googlePlay: true, appleProvider: "" };
+export const settings = { ga4: "G-MN33QPW5ZC", googlePlay: true, appleProvider: "128723004" };
 
 export function preparePage(html, page, config = settings) {
     if (page === "open/index.html") return html;
@@ -20,6 +20,7 @@ export function preparePage(html, page, config = settings) {
                     url.searchParams.set("referrer", tags);
                 }
             } else if (url.hostname === "apps.apple.com" && url.pathname.endsWith("/id6761440482")) {
+                if (appleProvider) url.pathname = "/app/apple-store/id6761440482";
                 url.search = appleProvider ? "?pt=" + appleProvider + "&ct=" + campaign + "&mt=8" : "";
             } else return match;
             return prefix + url.href.replaceAll("&", "&amp;") + '"';

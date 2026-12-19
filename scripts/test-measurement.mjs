@@ -22,8 +22,7 @@ test("public pages use one campaign per store and keep deep links independent", 
             }
             destinations.add(url.hostname + url.search);
             if (url.hostname === "apps.apple.com") {
-                assert.equal(url.searchParams.get("ct"), "fameally_website");
-                assert.equal(url.searchParams.get("pt"), "123456");
+                assert.equal(url.href, "https://apps.apple.com/app/apple-store/id6761440482?pt=123456&ct=fameally_website&mt=8");
             } else {
                 assert.equal(url.searchParams.get("referrer"), "utm_source=fameally&utm_medium=website&utm_campaign=fameally_website");
             }
