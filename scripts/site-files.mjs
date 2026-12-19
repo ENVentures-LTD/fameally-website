@@ -43,5 +43,6 @@ export const publicFiles = [
     "305954218a0338733c38f301bb6825ed.txt",
     ".well-known/assetlinks.json",
     ".well-known/apple-app-site-association",
+    "output/pdf/fameally-family-shopping-checklist.pdf",
     "output/pdf/fameally-weekly-dinner-planner.pdf",
 ];
