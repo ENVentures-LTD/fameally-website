@@ -42,6 +42,16 @@
     function tag() { window.dataLayer.push(arguments); }
     function start() {
         if (active || !canonical?.startsWith("https://fameally.com/")) return;
+        // The Google tag can read location.search independently of page_location.
+        // These static pages use anchor links only. /open is excluded at build time.
+        if (location.search) {
+            try {
+                const clean = new URL(location.href);
+                clean.search = "";
+                history.replaceState(history.state, "", clean.href);
+            } catch { return; }
+            if (location.search) return;
+        }
         active = true;
         window[disabled] = false;
         window.dataLayer ||= [];
@@ -49,10 +59,12 @@
             analytics_storage: "granted", ad_storage: "denied",
             ad_user_data: "denied", ad_personalization: "denied"
         });
+        const referrer = /^https?:\/\//.test(document.referrer) ? new URL(document.referrer).origin : "";
         tag("js", new Date());
+        tag("set", { page_location: canonical, page_referrer: referrer });
         tag("config", id, {
             page_location: canonical,
-            page_referrer: /^https?:\/\//.test(document.referrer) ? new URL(document.referrer).origin : "",
+            page_referrer: referrer,
             cookie_expires: 15552000, cookie_update: false,
             allow_google_signals: false, allow_ad_personalization_signals: false
         });

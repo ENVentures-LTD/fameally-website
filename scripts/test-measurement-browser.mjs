@@ -33,6 +33,8 @@ try {
             assert.equal(loads,0);
             await page.locator(".analytics-settings").click();
             await Promise.all([page.waitForRequest(/googletagmanager/),page.locator(".analytics-choice button").first().click()]);
+            assert.equal(new URL(page.url()).search, "");
+            assert.equal(new URL(page.url()).hash, "#secret");
             await page.evaluate(()=>document.addEventListener("click", e=>e.preventDefault()));
             for (const host of ["apps.apple.com","play.google.com"])
                 await page.locator('a[href*="'+host+'"]').first().click();
