@@ -241,9 +241,17 @@ Google references: [submit and manage sitemaps](https://support.google.com/webma
 [understand Page indexing](https://support.google.com/webmasters/answer/7440203),
 and [software-app structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
-Search Console does not measure app-store clicks or installs. No analytics or
-advertising integration has been added. Store/profile edits and independent
+Search Console does not measure app-store clicks or installs. The static build supports opt-in GA4 when configured. See the measurement section below. Store/profile edits and independent
 review outreach remain separate account and distribution work; confirmed
 social URLs are still required before adding public profile links.
 
 Advertising remains deferred. Revisit only after traffic is established; any later pilot should be confined to long guides and evaluated for revenue, usability, performance and consent requirements before launch.
+
+### Website and app measurement
+
+The build uses the public settings in `scripts/measurement.mjs`. Disabled settings leave plain Fameally store destinations and omit the GA4 script and consent panel. The build replaces legacy article parameters on Fameally links. Other products, structured data and the app handoff at `/open` stay independent. Test the generated site in `_site`.
+
+- Set `ga4` to the verified fameally.com web stream ID. Turn off automatic outbound, form, search and history collection in Enhanced Measurement to avoid duplicate clicks and unexpected URL fields. Register event-scoped dimensions `store` and `placement` for `store_click`. Use the event count filtered by store and the canonical page for guide reporting. Check Google Analytics DebugView or Realtime with a consented test, then select the verified property in OpenSEO.
+- Enable each shared store label only once its privacy review is complete. For Apple use the numeric provider token from [App Store Connect campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/), never an API key. For Google Play set `googlePlay` to true. The common campaign is `fameally_website`. Check both links with JavaScript off. Confirm store reporting separately from click totals. A suppressed campaign is not zero.
+- In the app, test a clean Play install via the labelled link and a control install. Check development Mixpanel after consent. Only eligible Android `cardless_trial_claimed` events should carry `install_campaign=fameally_website`. This identifies the installation campaign and cannot prove which person or article caused the claim. Check that `discovery_source_answered` carries one category, never free text. Skip, back and declining analytics must send no answer. Confirm a restart does not show the survey again.
+- Run `node --test scripts/test-measurement.mjs`, build the site, then run `node scripts/test-measurement-browser.mjs` with Playwright available. Set `CHROMIUM_PATH` if using a local Chromium binary. The test intercepts all requests and uses fixture IDs. Revert a failing setting to its disabled value and rebuild to remove that integration.

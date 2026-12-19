@@ -1,4 +1,5 @@
-import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
+import { preparePage } from "./measurement.mjs";
+import { readFileSync, writeFileSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, dirname, join, relative, sep } from "node:path";
 import { publicPages, publicFiles } from "./site-files.mjs";
 
@@ -31,6 +32,8 @@ for (const file of files) {
     const target = resolve(destination, file);
     if (!target.startsWith(destination + sep)) throw new Error("Invalid public path: " + file);
     mkdirSync(dirname(target), { recursive: true });
-    cpSync(join(root, file), target);
+    if (file.endsWith(".html")) {
+        writeFileSync(target, preparePage(readFileSync(join(root, file), "utf8"), file));
+    } else cpSync(join(root, file), target);
 }
 console.log(`Built ${files.length} public files in _site. No files published.`);

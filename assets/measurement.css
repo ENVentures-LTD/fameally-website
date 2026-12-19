@@ -1,0 +1,27 @@
+.analytics-choice:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+    padding: 14px 5%;
+    background: #f7effa;
+    color: #341540;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+.analytics-choice > div:first-child { flex: 1 1 34rem; max-width: 52rem; }
+.analytics-choice > div:last-child { display: flex; gap: 10px; flex-wrap: wrap; }
+.analytics-choice a { text-decoration: underline; color: #672182; }
+.analytics-choice button, .analytics-settings {
+    font: inherit;
+    color: inherit;
+    min-height: 44px;
+    cursor: pointer;
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    background: transparent;
+}
+.analytics-choice button { min-width: 6rem; }
+.analytics-choice button:hover { background: #672182; color: white; }
+.analytics-settings { text-decoration: underline; border: 0; }

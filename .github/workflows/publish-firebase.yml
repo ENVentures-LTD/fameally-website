@@ -31,7 +31,7 @@ jobs:
       - name: Validate source and release behaviour
         run: |
           node scripts/validate-site.mjs
-          node --test scripts/test-article-share.mjs scripts/test-indexnow.mjs scripts/test-site-files.mjs scripts/test-cookbook-links.mjs scripts/test-help-library.mjs
+          node --test scripts/test-article-share.mjs scripts/test-indexnow.mjs scripts/test-site-files.mjs scripts/test-cookbook-links.mjs scripts/test-help-library.mjs scripts/test-measurement.mjs
       - name: Build and validate public files
         run: |
           node scripts/build-site.mjs
