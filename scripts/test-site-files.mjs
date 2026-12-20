@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { policySnapshots } from "./policy-snapshots.mjs";
 import { publicPages, publicUrl } from "./site-files.mjs";
 import { articleDateErrors, pageDateErrors } from "./article-dates.mjs";
 
@@ -71,5 +72,27 @@ test("published discovery includes new sections but excludes drafts and tooling"
             assert.match(pageDateErrors(dateMarkup(publishedDate + oldDate + latestDate), datedArticle).join(), /only the latest/, file);
     } finally {
         rmSync(fixture, { recursive: true });
+    }
+});
+
+test("consent pages link to the same version and reject changes under an existing number", () => {
+    const fixture = mkdtempSync(join(tmpdir(), "fameally-policies-"));
+    try {
+        assert.deepEqual(policySnapshots.map(item => item.file), ["terms-v3.html", "community-guidelines-v3.html"]);
+        for (const snapshot of policySnapshots) {
+            const name = snapshot.file.replace("-v3", "");
+            const source = readFileSync(join(import.meta.dirname, "..", name), "utf8");
+            writeFileSync(join(fixture, name), source);
+            snapshot.write(fixture);
+            const copy = readFileSync(join(fixture, snapshot.file), "utf8");
+            assert.ok(copy.includes('name="robots" content="noindex"'));
+            const other = policySnapshots.find(item => item !== snapshot);
+            assert.ok(copy.includes('href="/' + other.file + '"'));
+            writeFileSync(join(fixture, name), source.replace("</article>", "<p>Changed</p></article>"));
+            assert.throws(() => snapshot.write(fixture), /differs from the pinned text/);
+            assert.equal(readFileSync(join(fixture, snapshot.file), "utf8"), copy);
+        }
+    } finally {
+        rmSync(fixture, { recursive: true, force: true });
     }
 });

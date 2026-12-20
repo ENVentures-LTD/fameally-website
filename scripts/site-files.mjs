@@ -7,6 +7,8 @@ export const rootPages = [
     "support.html",
     "legal.html",
     "privacy-policy.html",
+    "copyright.html",
+    "community-guidelines.html",
     "terms.html",
     "account-deletion.html",
 ];

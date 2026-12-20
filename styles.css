@@ -533,7 +533,8 @@ li {
 }
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 42rem;
+    margin-inline: auto;
     gap: 20px;
 }
 .pricing-card {

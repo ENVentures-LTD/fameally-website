@@ -2,6 +2,7 @@ import { preparePage } from "./measurement.mjs";
 import { readFileSync, writeFileSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, dirname, join, relative, sep } from "node:path";
 import { publicPages, publicFiles } from "./site-files.mjs";
+import { policySnapshots } from "./policy-snapshots.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const destination = resolve(root, "_site");
@@ -17,6 +18,7 @@ function collectAssets(dir) {
 collectAssets(join(root, "assets"));
 // Existing approved files can be updated; unexpected files must never sneak into a release.
 const allowed = new Set(files.map((file) => resolve(destination, file)));
+for (const snapshot of policySnapshots) allowed.add(resolve(destination, snapshot.file));
 function checkOutput(dir) {
     if (lstatSync(dir).isSymbolicLink()) throw new Error("Build output must not contain symbolic links");
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -36,4 +38,5 @@ for (const file of files) {
         writeFileSync(target, preparePage(readFileSync(join(root, file), "utf8"), file));
     } else cpSync(join(root, file), target);
 }
-console.log(`Built ${files.length} public files in _site. No files published.`);
+for (const snapshot of policySnapshots) snapshot.write(destination);
+console.log(`Built ${files.length + policySnapshots.length} public files in _site. No files published.`);
