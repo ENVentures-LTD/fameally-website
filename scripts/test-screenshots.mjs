@@ -25,6 +25,7 @@ async function checkPictures(page, colorScheme) {
         assert.equal(await viewer.locator('img').count(), 1);
         const img = viewer.locator('img');
         const themeAware = await viewer.locator('source[media*="prefers-color-scheme"]').count() > 0;
+        assert.ok(themeAware, 'Each screenshot needs a dark source');
         await img.scrollIntoViewIfNeeded();
         await page.waitForFunction(({ element, dark, themeAware }) => element.complete && element.naturalWidth > 0 && (!themeAware || element.currentSrc.includes('-dark') === dark),
             { element: await img.elementHandle(), dark: colorScheme === 'dark', themeAware });

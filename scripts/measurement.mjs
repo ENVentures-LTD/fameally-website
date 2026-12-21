@@ -26,6 +26,9 @@ export function preparePage(html, page, config = settings) {
             return prefix + url.href.replaceAll("&", "&amp;") + '"';
         });
     if (!ga4) return html;
-    return html.replace("</head>", '<link rel="stylesheet" href="/assets/measurement.css" />\n' +
-        '        <script defer src="/assets/measurement.js" data-ga4="' + ga4 + '"></script>\n    </head>');
+    // Insert the choice before the header is parsed, so it cannot push the
+    // first screen down after paint. Keep the skip link first in the tab order.
+    const script = '<script src="/assets/measurement.js" data-ga4="' + ga4 + '"></script>';
+    return html.replace("</head>", '<link rel="stylesheet" href="/assets/measurement.css" />\n    </head>')
+        .replace(/<a class="skip-link"[^>]*>[^<]*<\/a>/i, skip => skip + "\n        " + script);
 }

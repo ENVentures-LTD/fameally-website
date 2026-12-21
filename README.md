@@ -42,11 +42,15 @@ node scripts/test-help-browser.mjs
 
 Set `BROWSER_CHANNEL` to another installed Playwright browser channel if needed. Browser reports and screenshots are saved in the ignored `output/review/browser` directory. The checks cover all public pages at 360, 390, 768 and 1440 pixels in light and dark modes, plus representative axe audits, keyboard navigation, the no-JavaScript menu fallback, reduced motion, 200% CSS zoom, the PDF and store links.
 
-Rebuild responsive images and the sharing image with `python scripts/build-web-assets.py` (requires Pillow). Keep the original screenshot JPEGs as the source; generated WebP files are committed so deployment needs no image tooling. Keep pricing and app-store eligibility wording synchronised with the product when it changes.
+Rebuild responsive images and the sharing image with `python scripts/build-web-assets.py` (requires Pillow). Keep the original screenshot JPEGs and PNGs as sources. Generated WebP files are committed so deployment needs no image tooling. Keep pricing and app-store eligibility wording synchronised with the product when it changes.
 
-App previews use light-mode `screenshot-<scene>.jpg` sources and matching
-`screenshot-<scene>-dark.jpg` sources. Both are real captures from Fameally
-1.9.77, resized proportionally to 900 × 1820. Static screenshot pictures follow the website's colour scheme automatically,
+The 19 app scenes use light and dark Pixel 8 emulator captures from the
+Fameally 1.9.93 (93) Android 17 QA build, taken on 21 December 2026.
+Keep both source files for each scene, named `screenshot-<scene>` and
+`screenshot-<scene>-dark` with the same extension. Crops are 900 px wide
+with proportional heights. Omit system bars and account information.
+The asset builder also refreshes the legacy app-store JPEGs.
+Static screenshot pictures follow the website's colour scheme automatically,
 including when it changes, without JavaScript or appearance controls. Article
 captions sit below their centred screenshots at every screen width. Screenshot changes also require
 regenerating the main social image and the three planner promotional graphics;
@@ -58,10 +62,11 @@ preview with `node scripts/test-screenshots.mjs` using the same `NODE_PATH` and
 provenance, demo imports and the page-to-capture inventory belong under ignored
 `output/review/captures`, not the public assets directory.
 
-The Due Soon update uses real light/dark captures from the connected Android
-emulator running Fameally 1.9.77. Its existing demonstration household supplies
-the displayed purchase patterns; capture provenance is recorded in
-`output/review/captures/due-soon-provenance.json`.
+The local demo household used synthetic shopping history for Due Soon.
+The recipe importer parsed a cached copy of Good Food’s Ten-minute pasta page
+in the isolated emulator. This checks the review and save workflow only.
+Find crop coordinates and page references in
+`output/review/captures/1.9.93/inventory.json`.
 
 Every Guide, App Help tutorial and Product Update detail page uses `assets/article-share.js`.
 Keep one Share control beside the article metadata, a polite status message,
@@ -95,11 +100,11 @@ Every HTML file directly inside `help/` is included by the explicit build bounda
 
 The [Help hub](https://fameally.com/help/) and [getting-started tutorial](https://fameally.com/help/getting-started.html) launched on 11 November 2026. Align visible, social and structured dates to the actual release date. Record Published and the actual date in the roadmap after verifying deployment. Keep app verification and review evidence in ignored \`output/review/\` directories and identify the app version and platform checked.
 
-T1's two `screenshot-help-first-*` images are real captures from Fameally 1.9.77 on Android 14, taken on 9 November 2026 in a temporary emulator profile. They retain the app's purple first-run appearance in both website themes. Their responsive WebPs use the same 320/640/900 widths as other screenshots; do not fabricate a second app appearance. The screenshot checks distinguish these fixed-appearance pictures from existing theme-aware screenshot pairs. Raw captures, hashes and verification coverage are recorded under `output/review/help-t1/`.
+Getting Started, Invite your household, Import a recipe and the couples guide
+use the same paired captures as the rest of the site. The owner form and
+missing-email warning were captured without sending an invitation.
+The original November launch records remain in the ignored review folders.
 
-The [household-sharing tutorial](https://fameally.com/help/invite-your-household.html) and the Help hub's Sharing group launched on **21 November 2026**. Its three `screenshot-help-family-*` scenes are real captures from Fameally 1.9.77 on Android 14 in the Pixel 8 emulator's existing demonstration profile. Delivery crops omit member email addresses and retain the app appearance in both website themes. The developer confirmed existing family-invitation testing; no new invitation was sent for this writing pass. Capture hashes, crops and scope are recorded under ignored `output/review/overdue-20261121/app-check/`, with the publication record under `publication/`.
-
-The [recipe-import tutorial](https://fameally.com/help/import-a-recipe.html) and [couples guide](https://fameally.com/articles/meal-planning-for-couples-share-the-cooking-and-shopping.html) launched on **25 November 2026**. Their six distinct `screenshot-import-*` and `screenshot-couples-*` scenes are real captures from the production release build of **Fameally 1.9.80 (79), Android 14**, checked on 24 November. They retain the observed app appearance in both website themes. The import, corrections, saved result, method, failure message, planned servings and shopping quantities were verified in the demonstration household; the original dinner was restored after the temporary test. Provenance and the publication record remain under ignored `output/review/t3-couples-20261124/`. The standalone draft HTML copies were removed after approval.
 
 After changing a tutorial, run the same static, sharing, publication-boundary, IndexNow and browser checks listed above. All current Help pages are included in representative accessibility and no-JavaScript browser checks; tutorial sharing is tested with the other article pages. Use the local preview and review notes before a separately authorised push to `main`.
 

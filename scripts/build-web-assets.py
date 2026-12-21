@@ -13,7 +13,13 @@ with Image.open(assets / "printable-planner/planner-preview.png") as planner:
     for width in (360, 708):
         planner.resize((width, round(planner.height * width / planner.width)), Image.Resampling.LANCZOS).save(
             assets / f"printable-planner/planner-preview-{width}.webp", quality=92, method=6)
-for source in assets.glob("screenshot-*.jpg"):
+# Keep the legacy store image URLs aligned with the corresponding app screens.
+for index, scene in enumerate(("shopping-list", "save-meals", "plan-week"), start=1):
+    for theme in ("", "-dark"):
+        source = assets / f"screenshot-{scene}{theme}.jpg"
+        (assets / f"app-store-{index}{theme}.jpg").write_bytes(source.read_bytes())
+
+for source in [*assets.glob("screenshot-*.jpg"), *assets.glob("screenshot-*.png")]:
     with Image.open(source) as original:
         for width in (320, 640, 900):
             height = round(original.height * width / original.width)

@@ -19,11 +19,12 @@
     manage.type = "button";
     manage.className = "analytics-settings";
     manage.textContent = "Analytics settings";
-    const footer = document.querySelector("footer .footer-bottom") || document.querySelector("footer") || document.body;
-    footer.append(manage);
-    const skip = document.querySelector("body > .skip-link");
-    if (skip) skip.after(panel);
-    else document.body.prepend(panel);
+    // The build loads this script at the start of the body.
+    document.body.append(panel);
+    document.addEventListener("DOMContentLoaded", () => {
+        const footer = document.querySelector("footer .footer-bottom") || document.querySelector("footer") || document.body;
+        footer.append(manage);
+    }, { once: true });
     manage.onclick = () => { panel.hidden = false; accept.focus(); };
     let active = false;
     let timer;

@@ -4,9 +4,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Free printable weekly meal planner &amp; shopping list | Fameally</title>
-        <meta name="description" content="Download a free A4 weekly meal planner and a separate family shopping checklist for groceries, cleaning supplies and toiletries. No account required." />
+        <meta name="description" content="Fill in a free weekly meal planner and shopping list, then print it on A4. Or download either blank PDF. No account needed." />
         <meta property="og:title" content="Free printable weekly meal planner &amp; shopping list | Fameally" />
-        <meta property="og:description" content="Download a free A4 weekly meal planner and a separate family shopping checklist for groceries, cleaning supplies and toiletries. No account required." />
+        <meta property="og:description" content="Fill in a free weekly meal planner and shopping list, then print it on A4. Or download either blank PDF. No account needed." />
         <meta property="og:url" content="https://fameally.com/resources/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://fameally.com/assets/fameally-social.jpg" />
@@ -21,13 +21,13 @@
         <meta property="og:locale" content="en_GB" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Free printable weekly meal planner &amp; shopping list | Fameally" />
-        <meta name="twitter:description" content="Download a free A4 weekly meal planner and a separate family shopping checklist for groceries, cleaning supplies and toiletries. No account required." />
+        <meta name="twitter:description" content="Fill in a free weekly meal planner and shopping list, then print it on A4. Or download either blank PDF. No account needed." />
         <meta name="twitter:image" content="https://fameally.com/assets/fameally-social.jpg" />
         <meta name="twitter:image:alt" content="Fameally — meal planning and shared shopping lists, with the weekly planner and shopping list shown in the app." />
         <link rel="canonical" href="https://fameally.com/resources/" />
         <link rel="icon" href="../assets/favicon-32.png" />
         <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-        <link rel="stylesheet" href="../styles.css?v=20261109-help" />
+        <link rel="stylesheet" href="../styles.css?v=20261220-dinner" />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -45,7 +45,7 @@
                         "@id": "https://fameally.com/resources/#webpage",
                         "url": "https://fameally.com/resources/",
                         "name": "Free printable weekly meal planner & shopping list",
-                        "description": "Download a free A4 weekly meal planner and a separate family shopping checklist for groceries, cleaning supplies and toiletries. No account required.",
+                        "description": "Fill in a free weekly meal planner and shopping list, then print it on A4. Or download either blank PDF. No account needed.",
                         "inLanguage": "en-GB",
                         "publisher": {
                             "@id": "https://enventures.co.uk/#organization"
@@ -56,12 +56,18 @@
                                 {
                                     "@type": "ListItem",
                                     "position": 1,
+                                    "name": "Editable weekly meal planner and shopping list",
+                                    "url": "https://fameally.com/resources/#planner"
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    "position": 2,
                                     "name": "Printable weekly dinner planner",
                                     "url": "https://fameally.com/output/pdf/fameally-weekly-dinner-planner.pdf"
                                 },
                                 {
                                     "@type": "ListItem",
-                                    "position": 2,
+                                    "position": 3,
                                     "name": "Printable family shopping checklist",
                                     "url": "https://fameally.com/output/pdf/fameally-family-shopping-checklist.pdf"
                                 }
@@ -97,9 +103,8 @@
                     <div class="nav-links" id="primary-links">
                         <a href="/#how-it-works">Product</a
                         >
-                        <a href="/cookbook/">Community Cookbook</a><a href="/#pricing">Pricing</a
-                        ><a href="../articles/index.html">Guides</a><a href="../updates/">Updates</a
-                        ><a href="/help/">Help</a><a class="button button-primary button-small" href="/#download"
+                        <a href="/cookbook/">Cookbook</a><a href="/resources/" aria-current="page">Free tools</a><a href="/#pricing">Pricing</a
+                        ><a href="../articles/index.html">Guides</a><a href="/help/">Help</a><a class="button button-primary button-small" href="/#download"
                             >Get Fameally</a
                         >
                     </div>
@@ -108,16 +113,43 @@
                 <div class="hero article-index-hero">
                     <span class="eyebrow">A little help for the week ahead</span>
                     <h1>Free weekly meal planner and family shopping checklist.</h1>
-                    <p class="hero-lead">
-                        Plan seven dinners on one A4 page, with space for busy-night notes,
-                        ingredients to use up and a shopping list. For a full household shop,
-                        <a href="#family-checklist">get the separate family checklist</a>. Both PDFs are free.
-                    </p>
+                    <p class="hero-lead">Use the <a href="#planner">editable weekly planner</a> for dinners and shopping. You can also download a blank <a href="#downloads">meal planner PDF</a> or <a href="#family-checklist">shopping checklist PDF</a>.</p>
                 </div>
             </div>
         </header>
         <main id="main">
-            <section class="section">
+            <section id="planner" class="section section-tint">
+                <div class="container">
+                    <h2>My week</h2>
+                    <p id="privacy-note" hidden>Your notes stay in this tab. Print or save a PDF before you leave. Reloading clears the planner.</p>
+                    <form id="week" autocomplete="off" hidden>
+                        <div class="week-fields">
+                            <fieldset><legend>Dinners</legend>
+                                <label>Monday<input type="text" maxlength="65" /></label>
+                                <label>Tuesday<input type="text" maxlength="65" /></label>
+                                <label>Wednesday<input type="text" maxlength="65" /></label>
+                                <label>Thursday<input type="text" maxlength="65" /></label>
+                                <label>Friday<input type="text" maxlength="65" /></label>
+                                <label>Saturday<input type="text" maxlength="65" /></label>
+                                <label>Sunday<input type="text" maxlength="65" /></label>
+                            </fieldset>
+                            <label>Shopping list <small>One item per line, up to 18 lines</small>
+                                <textarea rows="10" maxlength="720" placeholder="Milk&#10;Peppers&#10;Washing-up liquid"></textarea>
+                            </label>
+                        </div>
+                        <div class="dinner-actions">
+                            <button class="button button-primary" type="submit">Print or save as PDF</button>
+                            <button class="button button-secondary" type="button" id="example">Try a sample week</button>
+                            <button class="text-link" type="reset">Clear all</button>
+                        </div>
+                        <p role="status" id="planner-status"></p>
+                    </form>
+                    <noscript>Use the printable PDFs below to fill in your week by hand.</noscript>
+                    <div id="print-week"></div>
+                    <script defer src="/assets/planner.js"></script>
+                </div>
+            </section>
+            <section class="section" id="downloads">
                 <div class="container">
                     <div class="resource-panel">
                         <a
@@ -224,7 +256,7 @@
                 </div>
                 <div class="footer-links">
                     <strong>Fameally</strong><a href="/#how-it-works">How it works</a
-                    ><a href="/#pricing">Plans and pricing</a
+                    ><a href="/#pricing">Subscription pricing</a
                     ><a href="/#download">Download the app</a>
                 </div>
                 <div class="footer-links">

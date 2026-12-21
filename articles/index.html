@@ -27,7 +27,7 @@
         <link rel="canonical" href="https://fameally.com/articles/index.html" />
         <link rel="icon" href="../assets/favicon-32.png" />
         <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-        <link rel="stylesheet" href="../styles.css?v=20261109-help" />
+        <link rel="stylesheet" href="../styles.css?v=20261220-dinner" />
         <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -288,9 +288,9 @@
                     <div class="nav-links" id="primary-links">
                         <a href="/#how-it-works">Product</a
                         >
-                        <a href="/cookbook/">Community Cookbook</a><a href="/#pricing">Pricing</a
+                        <a href="/cookbook/">Cookbook</a><a href="/resources/">Free tools</a><a href="/#pricing">Pricing</a
                         ><a href="../articles/index.html" aria-current="page">Guides</a
-                        ><a href="../updates/">Updates</a><a href="/help/">Help</a><a class="button button-primary button-small" href="/#download"
+                        ><a href="/help/">Help</a><a class="button button-primary button-small" href="/#download"
                             >Get Fameally</a
                         >
                     </div>
@@ -302,7 +302,7 @@
                     <p class="hero-lead">
                         <a href="best-meal-planning-apps-for-uk-families.html">Compare meal planning apps for UK families</a>,
                         <a href="../resources/">download a free printable weekly planner</a>,
-                        or turn your meal plan into a shared shopping list.
+                        or <a href="how-to-share-a-shopping-list-between-iphone-and-android.html">share a shopping list across iPhone and Android</a>.
                     </p>
                 </div>
             </div>
@@ -314,7 +314,7 @@
                     <div class="section-heading">
                         <span class="eyebrow">Start with what you need</span>
                         <h2 id="find-a-guide">Find a guide for your next step.</h2>
-                        <p>Choose an app, put a week together, or get the household shop organised.</p>
+                        <p>Choose an app, plan your week or organise the shop. You can also <a href="#articles">browse all guides</a>.</p>
                     </div>
                     <div class="discovery-grid">
                         <div class="guide-discovery" id="compare-apps">
@@ -333,7 +333,7 @@
                                 <li><a href="family-meal-planning-for-busy-households-a-simple-repeatable-system.html">Build a repeatable family routine</a></li>
                                 <li><a href="how-to-make-a-weekly-meal-plan-that-survives-a-normal-uk-week.html">Make a weekly plan you can adapt</a></li>
                                 <li><a href="a-7-day-family-meal-plan-template-for-a-practical-uk-week.html">Use a 7-day family meal plan template</a></li>
-                                <li><a href="../resources/">Download a free printable weekly meal planner</a></li>
+                                <li><a href="/resources/#planner">Fill in your week and print a shopping list</a></li>
                             </ul>
                         </div>
                         <div class="guide-discovery" id="organise-your-shop">
@@ -358,7 +358,12 @@
                 <div class="container">
                     <div class="section-heading">
                         <h2>All meal planning guides</h2>
-                        <p>Browse every guide, with the most recently published first.</p>
+                        <div id="guide-filter" hidden>
+                            <label for="find-guide">Search by task, ingredient or app</label>
+                            <input id="find-guide" type="search" placeholder="Try shared lists, leftovers or Paprika" autocomplete="off" />
+                            <p role="status" id="match-count"></p>
+                        </div>
+                        <script defer src="/assets/guide-filter.js"></script>
                     </div>
                     <p class="section-note">
                         Looking for something to print? Visit our
@@ -745,7 +750,7 @@
                 </div>
                 <div class="footer-links">
                     <strong>Fameally</strong><a href="/#how-it-works">How it works</a
-                    ><a href="/#pricing">Plans and pricing</a
+                    ><a href="/#pricing">Subscription pricing</a
                     ><a href="/#download">Download the app</a>
                 </div>
                 <div class="footer-links">

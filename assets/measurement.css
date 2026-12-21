@@ -5,13 +5,13 @@
     justify-content: center;
     gap: 12px 24px;
     padding: 14px 5%;
-    background: #f7effa;
-    color: #341540;
-    font: 1rem/1.5 system-ui, sans-serif;
+    background: var(--tint);
+    color: var(--ink);
+    font: 1rem/1.5 Inter, system-ui, sans-serif;
 }
 .analytics-choice > div:first-child { flex: 1 1 34rem; max-width: 52rem; }
 .analytics-choice > div:last-child { display: flex; gap: 10px; flex-wrap: wrap; }
-.analytics-choice a { text-decoration: underline; color: #672182; }
+.analytics-choice a { text-decoration: underline; color: var(--accent); }
 .analytics-choice button, .analytics-settings {
     font: inherit;
     color: inherit;
@@ -19,7 +19,7 @@
     cursor: pointer;
     padding: 8px 14px;
     border: 1px solid currentColor;
-    border-radius: 10px;
+    border-radius: 40px;
     background: transparent;
 }
 .analytics-choice button { min-width: 6rem; }

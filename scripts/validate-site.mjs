@@ -275,12 +275,12 @@ for (const page of pages) {
         if (!items.length) fail(page, "empty collection");
         for (const [index, item] of items.entries()) {
             if (item.position !== index + 1) fail(page, "non-sequential collection positions");
-            const path = new URL(item.url).pathname;
+            const { pathname: path, hash } = new URL(item.url);
             const section = label(page).split("/")[0];
             const expectedHref = path.startsWith("/" + section + "/")
                 ? path.slice(section.length + 2)
                 : ".." + path;
-            if (!html.includes(`href="${expectedHref}"`))
+            if (!html.includes(`href="${expectedHref}${hash}"`))
                 fail(page, "collection item missing visible link");
         }
         if (label(page) === "updates/index.html") updateItems = items;
