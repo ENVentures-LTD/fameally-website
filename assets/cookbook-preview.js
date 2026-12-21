@@ -25,6 +25,11 @@
         const servings = meal.servings === 1 ? "serving" : "servings";
         details.textContent = meal.totalTime + " min · " + meal.servings + " " + servings;
         item.append(heading, details);
+        if (meal.aiDisclosure) {
+            const disclosure = document.createElement("p");
+            disclosure.textContent = meal.aiDisclosure;
+            item.append(disclosure);
+        }
         return item;
     }
 

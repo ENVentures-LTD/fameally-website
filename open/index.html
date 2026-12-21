@@ -2,6 +2,7 @@
 <html lang="en-GB" prefix="og: https://ogp.me/ns#">
     <head>
         <meta charset="UTF-8" />
+        <meta name="referrer" content="no-referrer" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Open Fameally</title>
         <meta name="theme-color" content="#672182" />
@@ -87,7 +88,7 @@
                 margin-top: 28px;
             }
 
-            .open-note {
+            .open-card .open-note {
                 margin-top: 20px;
                 font-size: 0.95rem;
             }
@@ -155,6 +156,10 @@
                     <p class="open-note">
                         If Fameally is not installed, use the App Store or Google Play link for your
                         device.
+                    </p>
+                    <p class="open-note" id="share-help" hidden>
+                        If a shared recipe or plan won’t open, update Fameally on this device,
+                        then open the original link again.
                     </p>
                     <script src="/assets/cookbook-open.js" defer></script>
                 </div>
